@@ -1,3 +1,11 @@
+// ===== Service Worker (PWA) =====
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then((reg) => console.log('SW registrado:', reg.scope))
+      .catch((err) => console.warn('SW falhou:', err));
+  });
+}
 // ===== Chaves do localStorage =====
 const KEY_IDADE = 'teachild_idade';
 const KEY_COUNT = 'teachild_count';

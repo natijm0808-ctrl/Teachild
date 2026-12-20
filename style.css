@@ -245,3 +245,11 @@ button:active { transform: scale(0.97); }
   color: var(--text);
 }
 .modal-input:focus { outline: none; border-color: var(--accent); }
+/* ===== Logo imagem ===== */
+.logo-img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 8px;
+  border-radius: 16px;
+}

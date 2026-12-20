@@ -1,0 +1,247 @@
+/* ===== Tema claro (padrão) ===== */
+:root {
+  --bg-1: #667eea;
+  --bg-2: #764ba2;
+  --card-bg: #ffffff;
+  --text: #333333;
+  --text-muted: #666666;
+  --text-faint: #999999;
+  --accent: #4a3aff;
+  --accent-hover: #3a2ae0;
+  --input-bg: #f9f9fb;
+  --input-border: #e0e0e0;
+  --btn-secondary-bg: #f0f0f5;
+  --btn-secondary-text: #666666;
+  --btn-add: #ff6b6b;
+  --btn-add-hover: #ee5555;
+  --coin: #f5a623;
+  --coin-bg: #fff8e6;
+  --shadow: rgba(0, 0, 0, 0.2);
+}
+
+/* ===== Tema escuro ===== */
+[data-theme="dark"] {
+  --bg-1: #1a1a2e;
+  --bg-2: #16213e;
+  --card-bg: #0f1626;
+  --text: #e8e8f0;
+  --text-muted: #a0a0b8;
+  --text-faint: #707088;
+  --accent: #8b7aff;
+  --accent-hover: #7a68ff;
+  --input-bg: #1a2233;
+  --input-border: #2a3448;
+  --btn-secondary-bg: #1a2233;
+  --btn-secondary-text: #b0b0c8;
+  --btn-add: #ff5c5c;
+  --btn-add-hover: #ee4444;
+  --coin: #ffc94d;
+  --coin-bg: #2a2410;
+  --shadow: rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html, body { height: 100%; }
+
+body {
+  font-family: -apple-system, system-ui, sans-serif;
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+.screen { width: 100%; max-width: 400px; }
+.hidden { display: none !important; }
+
+.card {
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: 0 20px 40px var(--shadow);
+  text-align: center;
+  transition: background 0.3s;
+}
+
+.logo { font-size: 56px; margin-bottom: 8px; }
+h1 { color: var(--accent); font-size: 28px; margin-bottom: 6px; }
+p { color: var(--text-muted); margin-bottom: 20px; }
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 2px solid var(--input-border);
+  border-radius: 14px;
+  font-size: 18px;
+  margin-bottom: 16px;
+  text-align: center;
+  background: var(--input-bg);
+  color: var(--text);
+}
+input:focus { outline: none; border-color: var(--accent); }
+
+button {
+  width: 100%;
+  padding: 16px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.2s;
+}
+button:active { transform: scale(0.97); }
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-size: 14px;
+  gap: 8px;
+}
+.header-right { display: flex; gap: 6px; }
+.icon-btn {
+  width: auto;
+  padding: 8px 12px;
+  background: var(--btn-secondary-bg);
+  color: var(--text);
+  font-size: 16px;
+  border-radius: 10px;
+  font-weight: normal;
+}
+.icon-btn.notif-off { opacity: 0.4; }
+
+.counter {
+  font-size: 88px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  margin: 8px 0;
+}
+.label { color: var(--text-faint); font-size: 13px; margin-bottom: 24px; }
+
+.btn-add { background: var(--btn-add); font-size: 18px; padding: 20px; }
+.btn-add:active { background: var(--btn-add-hover); }
+
+.btn-reset {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  margin-top: 12px;
+  font-size: 14px;
+  padding: 12px;
+}
+
+/* ===== Moedas ===== */
+.coins-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--coin-bg);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  font-weight: 700;
+  color: var(--coin);
+  font-size: 16px;
+}
+.coins-box .coin-icon { font-size: 18px; }
+
+/* ===== Animações ===== */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+.pulse { animation: pulse 0.3s ease; }
+
+@keyframes coinPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+.coin-pop { animation: coinPop 0.4s ease; }
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: var(--card-bg);
+  color: var(--text);
+  padding: 12px 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px var(--shadow);
+  font-weight: 700;
+  font-size: 15px;
+  transition: transform 0.3s ease;
+  z-index: 999;
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ===== Modal (notificação + confirm + prompt) ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.modal {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 28px 24px;
+  max-width: 340px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 40px var(--shadow);
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.modal-icon { font-size: 48px; margin-bottom: 12px; }
+.modal h2 { color: var(--accent); font-size: 22px; margin-bottom: 10px; }
+.modal p { color: var(--text-muted); font-size: 15px; margin-bottom: 24px; line-height: 1.4; }
+.modal-buttons { display: flex; gap: 10px; }
+.modal-buttons button { flex: 1; padding: 14px; font-size: 15px; }
+.btn-modal-nao { background: var(--btn-secondary-bg); color: var(--btn-secondary-text); }
+.btn-modal-sim { background: var(--accent); }
+
+.modal-input {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid var(--input-border);
+  border-radius: 12px;
+  font-size: 18px;
+  margin-bottom: 16px;
+  text-align: center;
+  background: var(--input-bg);
+  color: var(--text);
+}
+.modal-input:focus { outline: none; border-color: var(--accent); }

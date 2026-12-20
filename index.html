@@ -5,7 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#4a3aff">
   <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Teachild">
   <title>Teachild</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+
+  <!-- Estilos -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="ruby.css">
 </head>
@@ -30,12 +40,22 @@
   <!-- Tela 1: Cadastro da idade -->
   <div class="screen" id="telaIdade">
     <div class="card">
-      <div class="logo">👶</div>
+      <img src="logo.png" alt="Teachild" class="logo-img">
       <h1>Teachild</h1>
       <p>Quantos anos tem a criança?</p>
       <input type="number" id="inputIdade" placeholder="Ex: 7" min="0" max="18" inputmode="numeric">
       <button id="btnComecar">Começar</button>
-      
+
+      <!-- Botão de download do APK -->
+      <a href="instalar.html" class="btn-download" id="btnDownload">
+        📲 Baixar APK Android
+      </a>
+      <p class="download-hint">
+        Grátis · Sem anúncios · Sem login · 100% local
+      </p>
+    </div>
+  </div>
+
   <!-- Tela 2: Contador -->
   <div class="screen hidden" id="telaContador">
     <div class="card">
@@ -59,9 +79,7 @@
       <button id="btnResetar" class="btn-reset">Zerar</button>
     </div>
   </div>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+
   <script src="ruby.js"></script>
   <script src="app.js"></script>
 </body>

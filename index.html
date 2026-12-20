@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#4a3aff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Teachild</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ruby.css">
+</head>
+<body>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Modal de notificação -->
+  <div class="modal-overlay hidden" id="modalNotif">
+    <div class="modal">
+      <div class="modal-icon">🔔</div>
+      <h2>Notificações</h2>
+      <p>Podemos fazer você receber notificações de seus prêmios?</p>
+      <div class="modal-buttons">
+        <button id="btnNotifNao" class="btn-modal-nao">Agora não</button>
+        <button id="btnNotifSim" class="btn-modal-sim">Sim, quero!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tela 1: Cadastro da idade -->
+  <div class="screen" id="telaIdade">
+    <div class="card">
+      <div class="logo">👶</div>
+      <h1>Teachild</h1>
+      <p>Quantos anos tem a criança?</p>
+      <input type="number" id="inputIdade" placeholder="Ex: 7" min="0" max="18" inputmode="numeric">
+      <button id="btnComecar">Começar</button>
+      
+  <!-- Tela 2: Contador -->
+  <div class="screen hidden" id="telaContador">
+    <div class="card">
+      <div class="header">
+        <span id="infoIdade">Criança de 7 anos</span>
+        <div class="header-right">
+          <button id="btnEditar" class="icon-btn" title="Editar idade">✏️</button>
+          <button id="btnNotif" class="icon-btn" title="Notificações">🔔</button>
+          <button id="btnTema" class="icon-btn" title="Trocar tema">🌙</button>
+        </div>
+      </div>
+
+      <div class="coins-box" id="coinsBox">
+        <span class="coin-icon">🪙</span>
+        <span id="coinsCount">0</span>
+      </div>
+
+      <div class="counter" id="contador">0</div>
+      <p class="label">vezes que você chamou hoje</p>
+      <button id="btnChamar" class="btn-add">📢 Chamou de novo</button>
+      <button id="btnResetar" class="btn-reset">Zerar</button>
+    </div>
+  </div>
+
+  <script src="ruby.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

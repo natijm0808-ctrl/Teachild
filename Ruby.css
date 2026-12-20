@@ -1,0 +1,216 @@
+/* ===== Ruby, o urso polar mascote ===== */
+
+.ruby-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.ruby-container > * {
+  pointer-events: auto;
+}
+
+/* ===== Balão de fala ===== */
+.ruby-bubble {
+  background: var(--card-bg);
+  color: var(--text);
+  padding: 14px 18px;
+  border-radius: 18px 18px 4px 18px;
+  box-shadow: 0 10px 30px var(--shadow);
+  max-width: 260px;
+  font-size: 14px;
+  line-height: 1.4;
+  position: relative;
+  animation: rubyBubbleIn 0.3s ease;
+  border: 2px solid var(--accent);
+}
+
+.ruby-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  right: 20px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid var(--accent);
+}
+
+.ruby-bubble.hidden {
+  display: none;
+}
+
+@keyframes rubyBubbleIn {
+  from { transform: translateY(10px) scale(0.9); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* ===== O urso (CSS puro) ===== */
+.ruby {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s;
+  animation: rubyFloat 3s ease-in-out infinite;
+}
+
+.ruby:hover {
+  transform: scale(1.05);
+}
+
+.ruby:active {
+  transform: scale(0.95);
+}
+
+@keyframes rubyFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Orelhas */
+.ruby-ear {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border: 2px solid #333;
+  border-radius: 50%;
+  top: 4px;
+  z-index: 1;
+}
+.ruby-ear.left { left: 10px; }
+.ruby-ear.right { right: 10px; }
+
+/* Cabeça */
+.ruby-head {
+  position: absolute;
+  width: 70px;
+  height: 62px;
+  background: #fff;
+  border: 2px solid #333;
+  border-radius: 50% 50% 45% 45%;
+  top: 10px;
+  left: 5px;
+  z-index: 2;
+}
+
+/* Olhos */
+.ruby-eye {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #333;
+  border-radius: 50%;
+  top: 24px;
+  z-index: 3;
+  animation: rubyBlink 4s infinite;
+}
+.ruby-eye.left { left: 20px; }
+.ruby-eye.right { right: 20px; }
+
+@keyframes rubyBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+/* Focinho */
+.ruby-snout {
+  position: absolute;
+  width: 26px;
+  height: 20px;
+  background: #f0f0f0;
+  border-radius: 50%;
+  top: 36px;
+  left: 22px;
+  z-index: 3;
+}
+
+/* Nariz */
+.ruby-nose {
+  position: absolute;
+  width: 8px;
+  height: 6px;
+  background: #333;
+  border-radius: 50%;
+  top: 39px;
+  left: 31px;
+  z-index: 4;
+}
+
+/* Boca */
+.ruby-mouth {
+  position: absolute;
+  width: 12px;
+  height: 6px;
+  border-bottom: 2px solid #333;
+  border-left: 2px solid #333;
+  border-right: 2px solid #333;
+  border-radius: 0 0 50% 50%;
+  top: 46px;
+  left: 29px;
+  z-index: 4;
+}
+
+/* Bochechas */
+.ruby-cheek {
+  position: absolute;
+  width: 10px;
+  height: 6px;
+  background: #ffb3c1;
+  border-radius: 50%;
+  top: 40px;
+  z-index: 3;
+  opacity: 0.7;
+}
+.ruby-cheek.left { left: 12px; }
+.ruby-cheek.right { right: 12px; }
+
+/* Corpo */
+.ruby-body {
+  position: absolute;
+  width: 50px;
+  height: 36px;
+  background: #fff;
+  border: 2px solid #333;
+  border-radius: 50% 50% 40% 40%;
+  bottom: 0;
+  left: 15px;
+  z-index: 1;
+}
+
+/* Patinhas */
+.ruby-paw {
+  position: absolute;
+  width: 14px;
+  height: 8px;
+  background: #333;
+  border-radius: 50%;
+  bottom: 0;
+  z-index: 2;
+}
+.ruby-paw.left { left: 18px; }
+.ruby-paw.right { right: 18px; }
+
+/* Modo escuro: ajusta bordas */
+[data-theme="dark"] .ruby-ear,
+[data-theme="dark"] .ruby-head,
+[data-theme="dark"] .ruby-body {
+  border-color: #555;
+  background: #e8e8f0;
+}
+[data-theme="dark"] .ruby-eye,
+[data-theme="dark"] .ruby-nose,
+[data-theme="dark"] .ruby-paw {
+  background: #1a1a2e;
+}
+[data-theme="dark"] .ruby-mouth {
+  border-color: #1a1a2e;
+}
